@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Joe's Hotdog Stand</title>
+<style>
+body {
+background-color: #f2f2f2;
+font-family: Arial, sans-serif;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+margin: 0;
+}
+.receipt {
+background-color: #ffffff;
+width: 340px;
+padding: 20px;
+border: 2px solid #000000;
+}
+.receipt h2 {
+text-align: center;
+margin-bottom: 15px;
+}
+.line {
+display: flex;
+justify-content: space-between;
+margin: 6px 0;
+}
+.divider {
+border-top: 1px dashed #000000;
+margin: 12px 0;
+}
+.total {
+font-weight: bold;
+font-size: 18px;
+}
+</style>
+</head>
+<body>
+
+<div class="receipt">
+<h2>Joe's Hotdog Stand</h2>
+<div id="output"></div>
+</div>
+
+<script>
+alert(
+"Welcome to Joe's Hotdog Stand!\n\n" +
+"Hotdogs: $5.25\n" +
+"French Fries: $3.75\n" +
+"Drinks: $2.50\n\n" +
+"Specials:\n" +
+"Meal Deal: $10 (1 dog, 1 fries, 1 drink)\n" +
+"10% off orders over $30"
+);
+
+var menuPrices = {
+"hotdogs": 5.25,
+"fries": 3.75,
+"soda": 2.50
+};
+
+var orderQuantities = {
+"hotdogs": 0,
+"fries": 0,
+"soda": 0
+};
+
+var questions = {
+"hotdogs": "How many hotdogs?",
+"fries": "How many fries?",
+"soda": "How many drinks?"
+};
+
+for (var item in menuPrices) {
+var qty = parseInt(prompt(questions[item]) || 0);
+orderQuantities[item] = qty;
+}
+
+function showMoney(amount) {
+var totalCents = Math.round(amount * 100);
+var dollars = Math.floor(totalCents / 100);
+var cents = totalCents % 100;
+var centsStr = cents + "";
+if (cents < 10) {
+centsStr = "0" + cents;
+}
+return dollars + "." + centsStr;
+}
+
+var numDogs = orderQuantities["hotdogs"];
+var numFries = orderQuantities["fries"];
+var numSoda = orderQuantities["soda"];
+
+var mealDeals = Math.min(numDogs, numFries, numSoda);
+var dogsLeft = numDogs - mealDeals;
+var friesLeft = numFries - mealDeals;
+var sodasLeft = numSoda - mealDeals;
+
+var subtotal = (mealDeals * 10) + (dogsLeft * menuPrices["hotdogs"]) + (friesLeft * menuPrices["fries"]) + (sodasLeft * menuPrices["soda"]);
+
+var discount = 0;
+if (subtotal >= 30) {
+discount = subtotal * 0.10;
+}
+
+var subtotalAfterDiscount = subtotal - discount;
+var tax = subtotalAfterDiscount * 0.0625;
+var finalTotal = subtotalAfterDiscount + tax;
+
+var output = "";
+output += '<div class="line"><span>Hotdogs (' + numDogs + ')</span><span>$' + showMoney(numDogs * menuPrices["hotdogs"]) + '</span></div>';
+output += '<div class="line"><span>Fries (' + numFries + ')</span><span>$' + showMoney(numFries * menuPrices["fries"]) + '</span></div>';
+output += '<div class="line"><span>Drinks (' + numSoda + ')</span><span>$' + showMoney(numSoda * menuPrices["soda"]) + '</span></div>';
+
+output += '<div class="divider"></div>';
+output += '<div class="line"><span>Subtotal before discount</span><span>$' + showMoney(subtotal) + '</span></div>';
+output += '<div class="line"><span>Discount</span><span>-$' + showMoney(discount) + '</span></div>';
+output += '<div class="line"><span>Subtotal after discount</span><span>$' + showMoney(subtotalAfterDiscount) + '</span></div>';
+output += '<div class="line"><span>Tax amount</span><span>$' + showMoney(tax) + '</span></div>';
+output += '<div class="divider"></div>';
+output += '<div class="line total"><span>Final total</span><span>$' + showMoney(finalTotal) + '</span></div>';
+
+document.getElementById("output").innerHTML = output;
+</script>
+
+</body>
+</html>
